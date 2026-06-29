@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Ly ✨ - Home of Novels</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Sriracha & Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Sriracha&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        cursive: ['Sriracha', 'cursive'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7e22ce',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                            gold: '#fbbf24',
+                            rosegold: '#fda4af',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'sparkle': 'sparkle 1.5s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f3e8ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c084fc;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Pulse Glow Animation */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.6; box-shadow: 0 0 15px rgba(249, 168, 212, 0.4); }
+            50% { opacity: 1; box-shadow: 0 0 25px rgba(249, 168, 212, 0.8); }
+        }
+
+        /* Sparkle Animation */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Sparkle Particle for Mouse Trail */
+        .sparkle-particle {
+            position: absolute;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(251,191,36,1) 0%, rgba(253,164,175,0) 70%);
+            border-radius: 50%;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            animation: particleFade 0.8s ease-out forwards;
+        }
+
+        @keyframes particleFade {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -30px) scale(0); opacity: 0; }
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .dark-glass {
+            background: rgba(30, 27, 75, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-[#faf5ff] via-[#fff1f2] to-[#f5f3ff] text-slate-800 min-h-screen relative overflow-x-hidden">
+    <!-- Background sparkles / decorative circles -->
+    <div class="absolute top-10 left-10 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float pointer-events-none"></div>
+    <div class="absolute top-40 right-10 w-80 h-80 bg-rose-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float pointer-events-none" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-20 left-1/3 w-96 h-96 bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-float pointer-events-none" style="animation-delay: 4s;"></div>
+
+    <!-- Header Navigation -->
+    <nav class="sticky top-0 z-40 w-full glass-panel border-b transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2 text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500">
+                <span>✨ Ly ✨ Novel Home</span>
+            </a>
+            
+            <div class="flex items-center space-x-3">
+                <!-- Status Badge -->
+                <div id="connection-status" class="hidden md:flex items-center space-x-1.5 text-xs bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full border border-emerald-200 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="status-text">Connected Live (Sheets)</span>
+                </div>
+                <!-- Settings Button to enter custom sheets links -->
+                <button onclick="toggleConfigModal()" class="text-slate-600 hover:text-purple-600 bg-white/80 border border-slate-200 p-2 rounded-full shadow-sm hover:shadow transition-all duration-200" title="ตั้งค่า Google Sheets">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Profile Section -->
+    <header class="max-w-6xl mx-auto px-4 py-12 md:py-20 flex flex-col items-center text-center relative z-10">
+        <!-- Floating sparkles decoration -->
+        <span class="absolute top-4 left-1/4 text-2xl animate-sparkle" style="animation-delay: 0.5s;">✨</span>
+        <span class="absolute top-24 right-1/4 text-3xl animate-sparkle" style="animation-delay: 1.2s;">🌟</span>
+        <span class="absolute bottom-4 left-1/3 text-xl animate-sparkle" style="animation-delay: 0.8s;">💖</span>
+
+        <!-- Profile Picture with Sparkle Borders -->
+        <div class="relative group mb-6">
+            <div class="absolute -inset-1.5 bg-gradient-to-r from-purple-500 via-pink-400 to-rose-400 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse-glow"></div>
+            <!-- Dynamic Writer Avatar -->
+            <div class="relative w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-xl bg-gradient-to-tr from-brand-100 to-brand-50 flex items-center justify-center">
+                <img id="author-avatar" src="https://lh3.googleusercontent.com/d/1I3mhmUMTPOQL8DpBVcn_hJvFjdO79tCd" alt="✨ Ly ✨ Profile" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/400x400/9333ea/ffffff?text=%E2%9C%A8+Ly+%E2%9C%A8'">
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition duration-300"></div>
+            </div>
+            <!-- Sparkling Accent Badge -->
+            <span class="absolute -bottom-2 -right-2 bg-gradient-to-r from-amber-400 to-yellow-300 text-white font-bold text-xs px-3 py-1 rounded-full shadow-md border-2 border-white flex items-center gap-1 animate-float">
+                Writer <i class="fa-solid fa-feather-pointed"></i>
+            </span>
+        </div>
+
+        <!-- Author Name and Dynamic Greeting -->
+        <h1 id="author-name" class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-slate-800">
+            ✨ Ly ✨
+        </h1>
+        
+        <p id="author-welcome" class="text-lg md:text-xl text-slate-600 font-cursive max-w-xl mx-auto leading-relaxed bg-white/50 backdrop-blur-sm py-2 px-6 rounded-2xl border border-white/50 shadow-sm inline-block">
+            สวัสดีค่ะ ✨ Ly ✨ เองนะคะ ยินดีต้อนรับสู่คลังนิยายแสนอบอุ่นหัวใจค่ะ 🌸
+        </p>
+
+        <!-- Contact Links Group -->
+        <div id="author-contacts" class="flex flex-wrap justify-center gap-3 mt-8 max-w-lg">
+            <!-- Populated via Javascript dynamically -->
+            <div class="animate-pulse h-10 w-44 bg-slate-200 rounded-full"></div>
+            <div class="animate-pulse h-10 w-32 bg-slate-200 rounded-full"></div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-6xl mx-auto px-4 pb-24 relative z-10">
+
+        <!-- Highlight: New Release (นิยายใหม่) -->
+        <section id="new-release-section" class="mb-16 hidden">
+            <div class="flex items-center space-x-2 mb-6">
+                <span class="text-2xl text-rose-500 animate-bounce"><i class="fa-solid fa-fire-flame-curved"></i></span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 tracking-tight">นิยายออกใหม่ล่าสุด ✨</h2>
+                <span class="bg-rose-500 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider animate-pulse">NEW Release</span>
+            </div>
+            <!-- Highlight Grid -->
+            <div id="new-novel-container" class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-gradient-to-r from-purple-900/10 via-pink-900/5 to-rose-900/10 p-6 md:p-8 rounded-3xl border border-white/80 shadow-xl backdrop-blur-sm">
+                <!-- Inner populated dynamically -->
+            </div>
+        </section>
+
+        <!-- Recommended Section (นิยายแนะนำ) -->
+        <section id="recommended-section" class="mb-16 hidden">
+            <div class="flex items-center space-x-2 mb-6">
+                <span class="text-2xl text-amber-500 animate-spin" style="animation-duration: 4s;"><i class="fa-solid fa-star"></i></span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 tracking-tight">เรื่องแนะนำห้ามพลาด ✦</h2>
+            </div>
+            <!-- Slider or Grid representation of recommended stories -->
+            <div id="recommended-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Inner populated dynamically -->
+            </div>
+        </section>
+
+        <!-- All Novels Collection Grid (นิยายทั้งหมด) -->
+        <section class="mb-16">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 tracking-tight">คลังผลงานนิยายทั้งหมด</h2>
+                    <p class="text-slate-500 text-sm mt-1">ค้นหา สปอยล์ และติดตามนิยายเรื่องโปรดของ ✨ Ly ✨</p>
+                </div>
+                
+                <!-- Filters & Search Controls -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <!-- Search Input -->
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="novel-search" oninput="filterNovels()" placeholder="ค้นหานิยาย..." class="w-full sm:w-60 pl-10 pr-4 py-2 bg-white/80 border border-purple-200 rounded-full text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition-all shadow-sm">
+                    </div>
+                    <!-- Category Select Filter -->
+                    <div class="relative">
+                        <select id="category-filter" onchange="filterNovels()" class="appearance-none w-full sm:w-44 px-4 pr-10 py-2 bg-white/80 border border-purple-200 rounded-full text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition-all shadow-sm">
+                            <option value="all">หมวดหมู่ทั้งหมด</option>
+                            <!-- Populated dynamically -->
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Novels Card Grid -->
+            <div id="novels-grid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Loading indicator skeletons -->
+                <div class="animate-pulse bg-white rounded-2xl p-4 border border-slate-100 h-96"></div>
+                <div class="animate-pulse bg-white rounded-2xl p-4 border border-slate-100 h-96"></div>
+                <div class="animate-pulse bg-white rounded-2xl p-4 border border-slate-100 h-96"></div>
+                <div class="animate-pulse bg-white rounded-2xl p-4 border border-slate-100 h-96"></div>
+            </div>
+
+            <!-- Empty search result helper -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white/50 border border-dashed border-purple-200 rounded-3xl mt-6">
+                <span class="text-4xl">🔮</span>
+                <p class="text-slate-500 mt-2 font-medium">ไม่พบนิยายที่คุณกำลังค้นหา ลองป้อนคำค้นคีย์เวิร์ดอื่นดูนะคะ</p>
+                <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white text-sm font-medium rounded-full transition shadow hover:shadow-md">
+                    ดูเรื่องทั้งหมด
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Novel Details Modal (หน้าต่างบอกรายละเอียดเมื่อกด) -->
+    <div id="novel-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" aria-hidden="true" onclick="closeNovelModal()"></div>
+
+            <!-- This element is to trick the browser into centering the modal contents. -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <!-- Modal Panel -->
+            <div id="modal-panel" class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full border border-purple-100 relative opacity-0 translate-y-4 duration-300">
+                <!-- Close Button -->
+                <button onclick="closeNovelModal()" class="absolute top-4 right-4 z-10 w-9 h-9 bg-slate-100 hover:bg-purple-100 text-slate-500 hover:text-purple-600 rounded-full flex items-center justify-center transition shadow-sm focus:outline-none" title="ปิด">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <div class="flex flex-col md:flex-row">
+                    <!-- Left: Book Cover Section -->
+                    <div class="md:w-5/12 bg-gradient-to-b from-purple-50 to-pink-50 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-purple-100 relative">
+                        <!-- Floating graphic background design -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/5 to-rose-500/5 rounded-2xl pointer-events-none"></div>
+                        <div class="relative w-full max-w-[240px] aspect-[3/4] rounded-2xl shadow-xl overflow-hidden bg-slate-100 transition duration-300 hover:scale-[1.02]">
+                            <img id="modal-cover" src="https://placehold.co/300x400/ece6ff/9333ea?text=Loading..." alt="Novel Cover" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Right: Info Content Section -->
+                    <div class="md:w-7/12 p-8 flex flex-col justify-between">
+                        <div>
+                            <!-- Tags and Statuses -->
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span id="modal-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-sm"></span>
+                                <span id="modal-category-badge" class="bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+                            </div>
+
+                            <!-- Novel Title -->
+                            <h3 class="text-2xl md:text-3xl font-extrabold text-slate-800 leading-snug mb-4" id="modal-title">
+                                Title of the Novel
+                            </h3>
+
+                            <!-- Synopses / Description (คำโปรย) -->
+                            <div class="bg-slate-50/80 border border-slate-100 rounded-2xl p-4 mb-6">
+                                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider block mb-2"><i class="fa-solid fa-feather"></i> คำโปรย</span>
+                                <p id="modal-synopsis" class="text-slate-600 text-sm leading-relaxed whitespace-pre-line max-h-48 overflow-y-auto pr-2">
+                                    Synopsis goes here...
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- CTA Links Group -->
+                        <div class="space-y-3 pt-4 border-t border-slate-100">
+                            <!-- ReadAWrite Button -->
+                            <a id="modal-link-raw" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#2dca73] hover:bg-[#25ab61] text-white font-semibold py-3 px-6 rounded-2xl shadow-md hover:shadow-lg transition duration-200">
+                                <span class="text-lg">💚</span> อ่านที่ ReadAWrite
+                            </a>
+                            <!-- EBook Buy Button -->
+                            <a id="modal-link-ebook" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#df1950] hover:bg-[#b81442] text-white font-semibold py-3 px-6 rounded-2xl shadow-md hover:shadow-lg transition duration-200">
+                                <span class="text-lg">📕</span> ซื้อ Ebook ที่ MEB
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Config Modal (สำหรับการตั้งค่าชีทด้วยตัวเอง) -->
+    <div id="config-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen px-4 text-center">
+            <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" aria-hidden="true" onclick="toggleConfigModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-middle bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-purple-100 p-6 relative">
+                <!-- Close -->
+                <button onclick="toggleConfigModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 focus:outline-none">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-database text-purple-500"></i> การเชื่อมต่อ Google Sheets
+                </h3>
+                <p class="text-sm text-slate-500 mb-6">เมื่อเปิดแชร์ Google Sheets เป็น "ทุกคนที่มีลิงก์มีสิทธิ์อ่าน" เว็บไซต์จะดึงข้อมูลมาเปลี่ยนทันทีโดยไม่ต้องแก้โค้ดค่ะ</p>
+
+                <!-- Configuration Inputs -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">1. ลิงก์ชีทประวัตินักเขียน & คอนแทค</label>
+                        <input type="text" id="config-sheet-author" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 text-sm text-slate-700" placeholder="https://docs.google.com/spreadsheets/d/...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">2. ลิงก์ชีทข้อมูลผลงานนิยาย</label>
+                        <input type="text" id="config-sheet-novels" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 text-sm text-slate-700" placeholder="https://docs.google.com/spreadsheets/d/...">
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-3">
+                    <button onclick="saveAndReload()" class="flex-1 bg-gradient-to-r from-purple-500 to-rose-400 hover:from-purple-600 hover:to-rose-500 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow shadow-purple-500/20">
+                        บันทึกและเชื่อมต่อใหม่
+                    </button>
+                    <button onclick="resetToDefaults()" class="px-4 py-2.5 border border-slate-200 text-slate-500 hover:bg-slate-50 font-semibold rounded-xl text-sm transition">
+                        ค่าเริ่มต้น
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-notif" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-sm px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300">
+        <span id="toast-icon">✨</span>
+        <span id="toast-message">เรียบร้อย!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-b from-transparent to-purple-50 border-t border-purple-100 py-12 relative z-10 text-center">
+        <p class="text-sm text-slate-400">© 2026 Home of ✨ Ly ✨. Created and integrated beautifully for authors.</p>
+        <p class="text-xs text-slate-400 mt-2">Powered by Real-time Google Sheet Dynamic Rendering.</p>
+    </footer>
+
+    <script>
+        // Default Google Sheet URLs provided by the user
+        const DEFAULT_SHEET_AUTHOR = "https://docs.google.com/spreadsheets/d/1iHC7x40nnQ4PeIZwH-lAxeWWqcKiLEqPcBqXqzr2dDU/edit?usp=sharing";
+        const DEFAULT_SHEET_NOVELS = "https://docs.google.com/spreadsheets/d/1Uwna5xdFbboY0DhOyXJjpKapHXg2qRrFb-45CU4Y5Sw/edit?usp=sharing";
+
+        // Fallback Mock Data in case the sheet has offline or CORS limits, ensuring 100% beautiful preview instantly
+        const MOCK_AUTHOR = {
+            name: "✨ Ly ✨",
+            welcome: "สวัสดีค่ะ ✨ Ly ✨ เองนะคะ ยินดีต้อนรับสู่คลังผลงานนิยายอบอุ่นหัวใจค่ะ 🌸",
+            contacts: [
+                { type: "X (twitter)", link: "https://x.com/CakeCokedada", account: "✨ Ly ✨" },
+                { type: "tiktok", link: "https://www.tiktok.com/@ly_lileely?_r=1&_t=ZS-97bPdJZZoR2", account: "✨ Ly ✨" },
+                { type: "email", link: "mailto:kritsana.keaw.ly@gmail.com", account: "✨ Ly ✨" }
+            ]
+        };
+
+        const MOCK_NOVELS = [
+            {
+                category: "Feelgood",
+                title: "จุดเกิดเหตุ",
+                status: "จบแล้ว",
+                synopsis: "* หน้าสปอยล์ที่จะทำให้คุณอยากอ่าน... โค้กหัวโจกบีฟเว่ย ร้อยแบบนี้พี่ไหวจะรักผมไหมครับ เลิฟไลน์นุ่มนิ่มสไตล์โอบอุ่นหัวใจ",
+                rawLink: "https://www.readawrite.com/a/89523124f7299f0ec7590de9b6b88316?r=user_page",
+                ebookLink: "",
+                coverUrl: "https://drive.google.com/file/d/1ZvEM7tu264NpUou1S3iDGt855ZG4w_Si/view?usp=sharing"
+            },
+            {
+                category: "นิยายใหม่, แนะนำ",
+                title: "ช่วยเฉลยทีว่าหนุ่มหล่อที่ผมเก็บมาจากกองขยะเป็นมาเฟีย",
+                status: "จบแล้ว",
+                synopsis: "ชีวิตพนักงานออฟฟิศอย่างวาดจ้างน่าเบื่อ ถ้าเป็นคนทั่วไปคงหวังว่าสักวันจะถูกรางวัลที่ 1 แต่ไม่ใช่สำหรับเขาที่ฝันว่าวันหนึ่งจะเก็บมาเฟียบาดเจ็บกลับไปดูแล...\n\nแม่นายเอกในนิยาย \"ว่าแต่คนนี้ใช่มาเฟียไหมนะ?\"",
+                rawLink: "https://www.readawrite.com/a/e9ca46a473a9f3f319ad1b44ce46fd73?r=user_page",
+                ebookLink: "https://www.mebmarket.com/index.php?action=BookDetails&data=YToYOnRzOjc6InVzZXJfajFAWQIO3M6NiNoiNTEWOTEwLitzOjC6ImJvb2tfaQOi3M6NjoiNDI0NzEWOTEwNzQjOi3M6NjoINDE1NjE3",
+                coverUrl: "https://drive.google.com/file/d/1m8IYCqkiKnDA88_7epWMnEM1NR8Y6kjQ/view?usp=drive_link"
+            },
+            {
+                category: "Feelgood, แนะนำ",
+                title: "เสี่ยเก้าอย่ารุกเยอะเดียวแมวตื่น",
+                status: "จบแล้ว",
+                synopsis: "หยางหยางจะทำอย่างไร เมื่อดันไปเต้นกับเจ้านายคนสวย อีกฝ่ายเป็นคนดังที่ใครก็อยากเข้าหา แถมยังพูดคะขาน่าฟัง เขาจึงกลั้นใจไปสารภาพรัก\n\nแต่พี่คนสวยกลับบอกว่า \"พี่รู้ว่าหนูมีใจ แต่หนูรู้ไหมว่าพี่เป็นรุก\"",
+                rawLink: "https://www.readawrite.com/a/d0c68cde494f96659af904e5e7fb0d42?r=user_page",
+                ebookLink: "https://www.mebmarket.com/index.php?action=BookDetails&data=YToYOnRzOjc6InVzZXJfajFAWQIO3M6NiNoiNTEWOTEwLitzOjC6ImJvb2tfaQOi3M6NjoiNDI0NzEWOTEwNzQjOi3M6NjoINDE1NjE3",
+                coverUrl: "https://drive.google.com/file/d/1C6SaDAp4SOkZlwyBX0FahYA7EeFVmq1w/view?usp=drive_link"
+            },
+            {
+                category: "Feelgood",
+                title: "14 วิธีทำให้แพนด้ายักษ์หน้าหล่อยอมผมซักที | อัลฟ่าxอัลฟ่า",
+                status: "จบแล้ว",
+                synopsis: "ไหนเค้าบอกแพนด้าโตเต็มวัยจะกินไผ่ ทำไมแพนด้าตัวนี้ถึงดูดนมผมไม่หยุดเลยล่ะครับ มันต้องมีอะไรผิดพลาดแน่ๆ ใครก็ได้ช่วยแนะนำวิธีที่ทำให้ไอ้แพนด้าหน้าหล่อนี่ยอมผมหน่อยเถอะครับ ขอร้องงงงง",
+                rawLink: "https://www.readawrite.com/a/ffae5690a3c6daf68ad00a68756bffa8?r=user_page",
+                ebookLink: "https://www.mebmarket.com/index.php?action=BookDetails&data=YToYOnRzOjc6InVzZXJfajFAWQIO3M6NiNoiNTEWOTEwLitzOjC6ImJvb2tfaQOi3M6NjoiNDI0NzEWOTEwNzQjOi3M6NjoINDE1NjE3",
+                coverUrl: "https://drive.google.com/file/d/1zqDW1gcmnA40P3dJ7PRLMLV5-plppKcd/view?usp=drive_link"
+            }
+        ];
+
+        // Application State
+        let currentAuthor = { ...MOCK_AUTHOR };
+        let allNovels = [ ...MOCK_NOVELS ];
+        let selectedNovel = null;
+
+        // On window load initialization
+        window.onload = function() {
+            // Load custom configuration if any exist in localStorage
+            initInputs();
+            // Try fetching from Google Sheets first
+            loadData();
+            // Set up mouse sparkle trail
+            setupSparkles();
+        };
+
+        // Initialize config inputs with localStorage or default URLs
+        function initInputs() {
+            document.getElementById('config-sheet-author').value = localStorage.getItem('sheet_author') || DEFAULT_SHEET_AUTHOR;
+            document.getElementById('config-sheet-novels').value = localStorage.getItem('sheet_novels') || DEFAULT_SHEET_NOVELS;
+        }
+
+        // Master function to load data
+        async function loadData() {
+            const authorSheetUrl = localStorage.getItem('sheet_author') || DEFAULT_SHEET_AUTHOR;
+            const novelsSheetUrl = localStorage.getItem('sheet_novels') || DEFAULT_SHEET_NOVELS;
+
+            let authorFetched = false;
+            let novelsFetched = false;
+
+            try {
+                // Fetch author contacts and information
+                const authorData = await fetchGoogleSheet(authorSheetUrl);
+                if (authorData && authorData.rows.length > 0) {
+                    parseAuthorData(authorData);
+                    authorFetched = true;
+                }
+            } catch (err) {
+                console.warn("Failed to load live author sheet, using offline premium data instead.", err);
+            }
+
+            try {
+                // Fetch novel list
+                const novelsData = await fetchGoogleSheet(novelsSheetUrl);
+                if (novelsData && novelsData.rows.length > 0) {
+                    parseNovelsData(novelsData);
+                    novelsFetched = true;
+                }
+            } catch (err) {
+                console.warn("Failed to load live novels sheet, using offline premium data instead.", err);
+            }
+
+            // Update Connection Status Indicators in UI
+            const statusBadge = document.getElementById('connection-status');
+            const statusText = document.getElementById('status-text');
+            statusBadge.classList.remove('hidden');
+
+            if (authorFetched && novelsFetched) {
+                statusBadge.className = "flex items-center space-x-1.5 text-xs bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full border border-emerald-200 shadow-sm";
+                statusText.innerText = "เชื่อมต่อชีทแบบไดนามิกสำเร็จ ✓";
+                showToast("🔮 เชื่อมต่อสำเร็จ! ดึงข้อมูลจากชีทล่าสุดเรียบร้อย", "💚");
+            } else {
+                statusBadge.className = "flex items-center space-x-1.5 text-xs bg-amber-50 text-amber-600 px-3 py-1 rounded-full border border-amber-200 shadow-sm";
+                statusText.innerText = "ใช้งานโหมดแนะนำออฟไลน์สำรอง";
+            }
+
+            // Perform initial render
+            renderPage();
+        }
+
+        // Dynamic Conversion of Google Drive Links for standard IMG display support
+        function convertDriveLink(url) {
+            if (!url) return '';
+            // Check for drive.google.com and extract direct ID
+            const match = url.match(/\/file\/d\/([a-zA-Z0-9-_]+)/) || url.match(/id=([a-zA-Z0-9-_]+)/);
+            if (match && match[1]) {
+                // Using lh3.googleusercontent.com proxy is super reliable, bypassing cookies/CORS
+                return `https://lh3.googleusercontent.com/d/${match[1]}`;
+            }
+            return url;
+        }
+
+        // Fetching Google Sheets utilizing query visualizer (GVIZ API) with dynamic fallback parsing
+        async function fetchGoogleSheet(sheetUrl) {
+            const matches = sheetUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
+            if (!matches) throw new Error("Invalid Google Sheet URL format");
+            const sheetId = matches[1];
+            
+            // Checking if target is specific gid sheet tab
+            const gidMatches = sheetUrl.match(/gid=([0-9]+)/);
+            const gidParam = gidMatches ? `&gid=${gidMatches[1]}` : '';
+
+            // Using JSON output of visualization queries
+            const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json${gidParam}`;
+            
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Network response was not OK");
+            
+            const text = await response.text();
+            
+            // Clean google visualization wrapper format: google.visualization.Query.setResponse({...});
+            const startIdx = text.indexOf('{');
+            const endIdx = text.lastIndexOf('}');
+            if (startIdx === -1 || endIdx === -1) throw new Error("Malformed JSON formatting in sheets payload");
+            
+            const cleanJsonStr = text.substring(startIdx, endIdx + 1);
+            const parsed = JSON.parse(cleanJsonStr);
+            
+            const cols = parsed.table.cols.map(c => c ? c.label : '');
+            const rows = parsed.table.rows.map(r => {
+                return r.c.map(cell => cell ? (cell.v ?? cell.f ?? '') : '');
+            });
+            
+            return { cols, rows };
+        }
+
+        // Parsing author profile and contact dynamic items
+        function parseAuthorData(sheetData) {
+            const contacts = [];
+            let name = "✨ Ly ✨";
+            let welcome = "สวัสดีค่ะ ✨ Ly ✨ เองนะคะ ยินดีต้อนรับสู่คลังนิยายแสนอบอุ่นหัวใจค่ะ 🌸";
+
+            // Assuming standard headers mapping based on positional analysis or keyword search
+            sheetData.rows.forEach((row, idx) => {
+                // ข้ามแถวแรกที่เป็นหัวข้อตาราง (Header) เพื่อไม่ให้สร้างเป็นปุ่ม
+                if (idx === 0 && (row[0] === "ประเภท" || row[1] === "ลิ้งค์")) return;
+
+                const type = row[0];
+                const link = row[1];
+                const account = row[2] || "✨ Ly ✨";
+                const customWelcome = row[3];
+
+                if (type && link) {
+                    let standardLink = link;
+                    if (type.toLowerCase().includes('email') && !link.startsWith('mailto:')) {
+                        standardLink = `mailto:${link}`;
+                    }
+                    contacts.push({
+                        type: type.trim(),
+                        link: standardLink.trim(),
+                        account: account.trim()
+                    });
+                }
+                if (customWelcome && customWelcome.trim() !== '') {
+                    welcome = customWelcome;
+                }
+                if (account && account.trim() !== '') {
+                    name = account;
+                }
+            });
+
+            currentAuthor = {
+                name: name,
+                welcome: welcome,
+                contacts: contacts
+            };
+        }
+
+        // Parsing Novels into structured schema
+        function parseNovelsData(sheetData) {
+            const novels = [];
+            
+            // Row parsing (ignoring headers if they contain index/column titles)
+            sheetData.rows.forEach((row, idx) => {
+                // If the row contains header names, skip it
+                if (idx === 0 && (row[1] === "ชื่อนิยาย" || row[0] === "ประเภทนิยาย")) return;
+
+                const category = row[0] || '';
+                const title = row[1] || '';
+                const status = row[2] || '';
+                const synopsis = row[3] || '';
+                const rawLink = row[4] || '';
+                const ebookLink = row[5] || '';
+                const coverUrl = row[6] || '';
+
+                if (title) {
+                    novels.push({
+                        category: category.trim(),
+                        title: title.trim(),
+                        status: status.trim(),
+                        synopsis: synopsis.trim(),
+                        rawLink: rawLink.trim(),
+                        ebookLink: ebookLink.trim(),
+                        coverUrl: coverUrl.trim()
+                    });
+                }
+            });
+
+            if (novels.length > 0) {
+                allNovels = novels;
+            }
+        }
+
+        // Core render manager
+        function renderPage() {
+            // 1. Render Profile and Contacts
+            document.getElementById('author-name').innerText = currentAuthor.name;
+            document.getElementById('author-welcome').innerText = currentAuthor.welcome;
+            
+            const contactsContainer = document.getElementById('author-contacts');
+            contactsContainer.innerHTML = '';
+            
+            currentAuthor.contacts.forEach(contact => {
+                let iconHtml = '<i class="fa-solid fa-link"></i>';
+                let btnColor = 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200';
+                
+                const typeLower = contact.type.toLowerCase();
+                if (typeLower.includes('twitter') || typeLower.includes('x')) {
+                    iconHtml = '<i class="fa-brands fa-x-twitter"></i>';
+                    btnColor = 'bg-slate-900 hover:bg-black text-white';
+                } else if (typeLower.includes('tiktok')) {
+                    iconHtml = '<i class="fa-brands fa-tiktok"></i>';
+                    btnColor = 'bg-[#fe2c55] hover:bg-[#e0244c] text-white';
+                } else if (typeLower.includes('email') || typeLower.includes('mail')) {
+                    iconHtml = '<i class="fa-solid fa-envelope"></i>';
+                    btnColor = 'bg-purple-100 hover:bg-purple-200 text-purple-700 border border-purple-200';
+                }
+
+                contactsContainer.innerHTML += `
+                    <a href="${contact.link}" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium shadow-sm transition-all duration-200 hover:scale-105 ${btnColor}">
+                        ${iconHtml}
+                        <span>${contact.type} (${contact.account})</span>
+                    </a>
+                `;
+            });
+
+            // 2. Identify novel groupings (นิยายใหม่ เด่นสุด / รองลงมาคือนิยายแนะนำ / ที่เหลือ)
+            // "นิยายใหม่" - isNew true if category includes "นิยายใหม่"
+            const newNovels = allNovels.filter(n => n.category.includes('นิยายใหม่'));
+            // "นิยายแนะนำ" - isRec true if category includes "แนะนำ" but NOT "นิยายใหม่" (to keep layout separate and orderly)
+            const recommendedNovels = allNovels.filter(n => n.category.includes('แนะนำ') && !n.category.includes('นิยายใหม่'));
+            // All novels
+            const otherNovels = allNovels;
+
+            // 3. Render "New Release" Highlight Banner
+            const newReleaseSec = document.getElementById('new-release-section');
+            const newNovelContainer = document.getElementById('new-novel-container');
+            
+            if (newNovels.length > 0) {
+                newReleaseSec.classList.remove('hidden');
+                newNovelContainer.innerHTML = '';
+                
+                newNovels.forEach(novel => {
+                    const directCover = convertDriveLink(novel.coverUrl);
+                    newNovelContainer.innerHTML += `
+                        <div class="lg:col-span-4 flex items-center justify-center">
+                            <div class="relative w-full max-w-[240px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl bg-white border border-purple-100/30 group cursor-pointer" onclick="openNovelDetails(${JSON.stringify(novel).replace(/"/g, '&quot;')})">
+                                <img src="${directCover}" alt="${novel.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="handleCoverError(this, '${novel.title}')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-8 flex flex-col justify-between py-2 text-left">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-3">
+                                    <span class="bg-rose-500 text-white font-bold text-xs px-2.5 py-1 rounded-full animate-pulse shadow-sm shadow-rose-500/30">✨ นิยายใหม่ล่าสุด</span>
+                                    <span class="bg-emerald-500 text-white font-bold text-xs px-2.5 py-1 rounded-full shadow-sm">${novel.status || 'จบแล้ว'}</span>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-extrabold text-slate-800 tracking-tight leading-snug mb-3 hover:text-purple-600 cursor-pointer transition" onclick="openNovelDetails(${JSON.stringify(novel).replace(/"/g, '&quot;')})">
+                                    ${novel.title}
+                                </h3>
+                                <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6 whitespace-pre-line bg-white/40 p-4 rounded-2xl border border-purple-100/20 line-clamp-4">
+                                    ${novel.synopsis}
+                                </p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <button onclick="openNovelDetails(${JSON.stringify(novel).replace(/"/g, '&quot;')})" class="flex-1 bg-gradient-to-r from-purple-600 via-pink-500 to-rose-400 hover:opacity-95 text-white font-semibold py-3 px-6 rounded-2xl text-center shadow-md transition hover:scale-[1.01]">
+                                    <i class="fa-solid fa-eye mr-2"></i> ดูรายละเอียด & อ่านสปอยล์
+                                </button>
+                                ${novel.rawLink ? `
+                                    <a href="${novel.rawLink}" target="_blank" class="flex-1 bg-[#2dca73] hover:bg-[#25ab61] text-white font-semibold py-3 px-6 rounded-2xl text-center shadow-md transition hover:scale-[1.01] flex items-center justify-center gap-1.5">
+                                        💚 อ่านที่ ReadAWrite
+                                    </a>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                newReleaseSec.classList.add('hidden');
+            }
+
+            // 4. Render "Recommended" Row (รองลงมาคือนิยายแนะนำ)
+            const recommendedSec = document.getElementById('recommended-section');
+            const recommendedContainer = document.getElementById('recommended-container');
+            
+            if (recommendedNovels.length > 0) {
+                recommendedSec.classList.remove('hidden');
+                recommendedContainer.innerHTML = '';
+                
+                recommendedNovels.forEach(novel => {
+                    const directCover = convertDriveLink(novel.coverUrl);
+                    recommendedContainer.innerHTML += `
+                        <div class="bg-white/80 backdrop-blur-sm p-5 rounded-3xl border border-purple-100 shadow-lg hover:shadow-xl transition-all duration-300 hover:translate-y-[-4px] flex flex-col sm:flex-row gap-5 cursor-pointer" onclick="openNovelDetails(${JSON.stringify(novel).replace(/"/g, '&quot;')})">
+                            <div class="w-full sm:w-1/3 aspect-[3/4] rounded-2xl overflow-hidden shadow-md bg-slate-50 flex-shrink-0 relative">
+                                <img src="${directCover}" alt="${novel.title}" class="w-full h-full object-cover" onerror="handleCoverError(this, '${novel.title}')">
+                                <span class="absolute top-2 left-2 bg-amber-500 text-white font-bold text-[10px] px-2 py-0.5 rounded-full shadow-sm flex items-center gap-0.5"><i class="fa-solid fa-star text-[8px]"></i> แนะนำ</span>
+                            </div>
+                            <div class="flex flex-col justify-between flex-grow text-left">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="bg-purple-100 text-purple-700 font-semibold text-[10px] px-2 py-0.5 rounded-full">${novel.category}</span>
+                                        <span class="bg-emerald-100 text-emerald-700 font-semibold text-[10px] px-2 py-0.5 rounded-full">${novel.status}</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-slate-800 line-clamp-1 mb-2 hover:text-purple-600 transition">
+                                        ${novel.title}
+                                    </h4>
+                                    <p class="text-slate-500 text-xs leading-relaxed line-clamp-3 mb-4">
+                                        ${novel.synopsis}
+                                    </p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="text-xs text-purple-600 font-semibold group-hover:underline">คลิกเพื่อดูรายละเอียดเพิ่มเติม <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                recommendedSec.classList.add('hidden');
+            }
+
+            // 5. Render Filters dynamically (Extract unique tag categories)
+            const categoryFilter = document.getElementById('category-filter');
+            const categories = new Set();
+            allNovels.forEach(novel => {
+                if (novel.category) {
+                    // Split if comma separated
+                    novel.category.split(',').forEach(c => categories.add(c.trim()));
+                }
+            });
+
+            // Store current selected value to maintain it during reload
+            const currentSelected = categoryFilter.value;
+            categoryFilter.innerHTML = '<option value="all">หมวดหมู่ทั้งหมด</option>';
+            categories.forEach(cat => {
+                categoryFilter.innerHTML += `<option value="${cat}">${cat}</option>`;
+            });
+            categoryFilter.value = currentSelected || 'all';
+
+            // 6. Render main Grid View of all Novels
+            filterNovels();
+        }
+
+        // Filter handler based on inputs (Search + select categorization)
+        function filterNovels() {
+            const query = document.getElementById('novel-search').value.toLowerCase().trim();
+            const selectedCat = document.getElementById('category-filter').value;
+            const grid = document.getElementById('novels-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            grid.innerHTML = '';
+            
+            let filtered = allNovels.filter(novel => {
+                const matchesSearch = novel.title.toLowerCase().includes(query) || novel.synopsis.toLowerCase().includes(query);
+                
+                let matchesCategory = true;
+                if (selectedCat !== 'all') {
+                    matchesCategory = novel.category.split(',').map(c => c.trim()).includes(selectedCat);
+                }
+                
+                return matchesSearch && matchesCategory;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                grid.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.classList.remove('hidden');
+
+                filtered.forEach(novel => {
+                    const directCover = convertDriveLink(novel.coverUrl);
+                    
+                    // Determine which styling to present based on tag elements
+                    const isNew = novel.category.includes('นิยายใหม่');
+                    const isRecommended = novel.category.includes('แนะนำ');
+                    
+                    let badgeHtml = '';
+                    if (isNew) {
+                        badgeHtml = `<span class="absolute top-2.5 left-2.5 z-10 bg-rose-500 text-white font-extrabold text-[9px] px-2.5 py-0.5 rounded-full shadow-md animate-pulse">NEW</span>`;
+                    } else if (isRecommended) {
+                        badgeHtml = `<span class="absolute top-2.5 left-2.5 z-10 bg-amber-500 text-white font-extrabold text-[9px] px-2.5 py-0.5 rounded-full shadow-md">★ RECOMMEND</span>`;
+                    }
+
+                    grid.innerHTML += `
+                        <div class="group bg-white rounded-3xl border border-purple-100/60 shadow-md hover:shadow-xl transition-all duration-300 hover:translate-y-[-6px] cursor-pointer overflow-hidden flex flex-col justify-between" onclick="openNovelDetails(${JSON.stringify(novel).replace(/"/g, '&quot;')})">
+                            <!-- Image Frame -->
+                            <div class="relative w-full aspect-[3/4] overflow-hidden bg-slate-50 flex-shrink-0">
+                                ${badgeHtml}
+                                <img src="${directCover}" alt="${novel.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="handleCoverError(this, '${novel.title}')">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </div>
+
+                            <!-- Content Details -->
+                            <div class="p-4 flex flex-col justify-between flex-grow text-left">
+                                <div class="mb-4">
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                                        <span class="text-[9px] bg-emerald-50 text-emerald-600 border border-emerald-100 font-semibold px-2 py-0.5 rounded-full">${novel.status || 'จบแล้ว'}</span>
+                                        <span class="text-[9px] bg-purple-50 text-purple-600 border border-purple-100 font-semibold px-2 py-0.5 rounded-full truncate max-w-[100px]">${novel.category}</span>
+                                    </div>
+                                    <h5 class="text-sm md:text-base font-bold text-slate-800 group-hover:text-purple-600 transition line-clamp-1">
+                                        ${novel.title}
+                                    </h5>
+                                    <p class="text-[11px] md:text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
+                                        ${novel.synopsis}
+                                    </p>
+                                </div>
+                                <span class="text-xs font-bold text-purple-500 group-hover:text-purple-700 flex items-center gap-1 mt-auto">
+                                    ดูเพิ่มเติม <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        // RESET Filter button options
+        function resetFilters() {
+            document.getElementById('novel-search').value = '';
+            document.getElementById('category-filter').value = 'all';
+            filterNovels();
+        }
+
+        // Beautiful Dynamic Fallback Cover generation if direct loading fails
+        function handleCoverError(imgElement, title) {
+            // Unset onerror to avoid loop recursion
+            imgElement.onerror = null;
+            
+            // Re-render as styled placeholder with beautiful modern css card background matching book title details
+            const parent = imgElement.parentElement;
+            if (parent) {
+                parent.innerHTML = `
+                    <div class="w-full h-full bg-gradient-to-tr from-purple-600 via-pink-500 to-rose-400 p-4 flex flex-col justify-between text-left select-none relative">
+                        <div class="absolute inset-0 bg-white/5 backdrop-blur-[1px]"></div>
+                        <div class="z-10 flex justify-between items-start">
+                            <span class="text-lg">✨</span>
+                            <span class="text-xs bg-white/20 text-white font-extrabold tracking-wider px-2 py-0.5 rounded-full uppercase">Novel</span>
+                        </div>
+                        <div class="z-10">
+                            <h4 class="text-white font-extrabold text-sm md:text-base leading-snug mb-1 drop-shadow-md line-clamp-4">
+                                ${title}
+                            </h4>
+                            <p class="text-white/80 font-cursive text-[10px] tracking-wide mt-1">Written by ✨ Ly ✨</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // MODAL HANDLERS
+        function openNovelDetails(novel) {
+            selectedNovel = novel;
+            
+            const modal = document.getElementById('novel-modal');
+            const panel = document.getElementById('modal-panel');
+            
+            // Populate Details
+            document.getElementById('modal-title').innerText = novel.title;
+            document.getElementById('modal-synopsis').innerText = novel.synopsis || "ไม่มีคำโปรยสำหรับเรื่องนี้";
+            document.getElementById('modal-cover').src = convertDriveLink(novel.coverUrl);
+            document.getElementById('modal-category-badge').innerText = novel.category;
+
+            // Status design
+            const statusBadge = document.getElementById('modal-status-badge');
+            statusBadge.innerText = novel.status || "จบแล้ว";
+            if (novel.status === "จบแล้ว") {
+                statusBadge.className = "bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full text-xs font-semibold";
+            } else {
+                statusBadge.className = "bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded-full text-xs font-semibold";
+            }
+
+            // CTAs
+            const rawBtn = document.getElementById('modal-link-raw');
+            if (novel.rawLink) {
+                rawBtn.href = novel.rawLink;
+                rawBtn.classList.remove('hidden');
+            } else {
+                rawBtn.classList.add('hidden');
+            }
+
+            const ebookBtn = document.getElementById('modal-link-ebook');
+            if (novel.ebookLink) {
+                ebookBtn.href = novel.ebookLink;
+                ebookBtn.classList.remove('hidden');
+            } else {
+                ebookBtn.classList.add('hidden');
+            }
+
+            // Show animation
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden'); // Lock scroll background
+            
+            setTimeout(() => {
+                panel.classList.remove('opacity-0', 'translate-y-4');
+                panel.classList.add('opacity-100', 'translate-y-0');
+            }, 50);
+        }
+
+        function closeNovelModal() {
+            const modal = document.getElementById('novel-modal');
+            const panel = document.getElementById('modal-panel');
+            
+            panel.classList.remove('opacity-100', 'translate-y-0');
+            panel.classList.add('opacity-0', 'translate-y-4');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 250);
+        }
+
+        // Config Modal Trigger Toggle
+        function toggleConfigModal() {
+            const modal = document.getElementById('config-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Save customized URL targets entered by users
+        function saveAndReload() {
+            const authorVal = document.getElementById('config-sheet-author').value.trim();
+            const novelsVal = document.getElementById('config-sheet-novels').value.trim();
+
+            if (authorVal && novelsVal) {
+                localStorage.setItem('sheet_author', authorVal);
+                localStorage.setItem('sheet_novels', novelsVal);
+                toggleConfigModal();
+                showToast("กำลังรีโหลดข้อมูลใหม่สักครู่...", "⚙️");
+                loadData();
+            } else {
+                alert("กรุณาป้อนที่อยู่ลิ้งค์ชีททั้ง 2 ช่องด้วยนะคะ!");
+            }
+        }
+
+        // Restore factory configurations
+        function resetToDefaults() {
+            localStorage.removeItem('sheet_author');
+            localStorage.removeItem('sheet_novels');
+            initInputs();
+            toggleConfigModal();
+            showToast("คืนค่าเริ่มต้นสำเร็จแล้ว!", "✨");
+            loadData();
+        }
+
+        // Dynamic Beautiful Custom Toasts (Replacing alerts)
+        function showToast(message, icon = "✨") {
+            const toast = document.getElementById('toast-notif');
+            document.getElementById('toast-icon').innerText = icon;
+            document.getElementById('toast-message').innerText = message;
+            
+            toast.classList.remove('opacity-0', 'translate-y-20');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-20');
+            }, 4000);
+        }
+
+        // Custom interactive mouse trailing sparkle sparkles (Theme matched)
+        function setupSparkles() {
+            const handleInteract = (e) => {
+                let x, y;
+                if (e.touches) {
+                    x = e.touches[0].clientX;
+                    y = e.touches[0].clientY + window.scrollY;
+                } else {
+                    x = e.clientX;
+                    y = e.clientY + window.scrollY;
+                }
+
+                // Chance to spawn particle on move to avoid performance drain
+                if (Math.random() > 0.85) {
+                    const spark = document.createElement('div');
+                    spark.className = 'sparkle-particle';
+                    
+                    // Styled beautifully as tiny glowing star variations
+                    const size = Math.random() * 8 + 4;
+                    spark.style.width = `${size}px`;
+                    spark.style.height = `${size}px`;
+                    spark.style.left = `${x}px`;
+                    spark.style.top = `${y}px`;
+                    
+                    // Golden pastel palette
+                    const colors = ['#fbbf24', '#f43f5e', '#ec4899', '#c084fc', '#60a5fa'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    spark.style.background = `radial-gradient(circle, ${color} 0%, rgba(255,255,255,0) 80%)`;
+
+                    document.body.appendChild(spark);
+                    
+                    setTimeout(() => {
+                        spark.remove();
+                    }, 800);
+                }
+            };
+
+            window.addEventListener('mousemove', handleInteract);
+            window.addEventListener('touchmove', handleInteract, { passive: true });
+        }
+    </script>
+</body>
+</html>
